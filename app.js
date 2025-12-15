@@ -1,7 +1,7 @@
 // File: js/app.js
-// Student: ادم زكريا عبد الكريم نصار (12427909)
+// Student: عمرو عماد محمد عصايره (12427940)
 
-const STUDENT_ID = "12427909";
+const STUDENT_ID = "12427940";
 const API_KEY = "nYs43u5f1oGK9";
 const API_BASE = "https://portal.almasar101.com/assignment/api";
 
@@ -15,8 +15,6 @@ function setStatus(message, isError = false) {
   statusDiv.textContent = message || "";
   statusDiv.style.color = isError ? "#d9363e" : "#666666";
 }
-
-// Load tasks when page loads
 document.addEventListener("DOMContentLoaded", function () {
   fetch(API_BASE + "/get.php?stdid=" + STUDENT_ID + "&key=" + API_KEY)
     .then(response => response.json())
@@ -31,7 +29,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 
-// Add new task
+
 if (form) {
   form.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -58,7 +56,7 @@ if (form) {
   });
 }
 
-// Render task in the list
+
 function renderTask(task) {
   const li = document.createElement("li");
   li.className = "task-item";
@@ -82,8 +80,6 @@ function renderTask(task) {
   li.appendChild(actionsDiv);
   list.appendChild(li);
 }
-
-// Delete task
 function deleteTask(taskId, element) {
   fetch(API_BASE + "/delete.php?stdid=" + STUDENT_ID + "&key=" + API_KEY + "&id=" + taskId)
     .then(response => response.json())
@@ -94,4 +90,5 @@ function deleteTask(taskId, element) {
     .catch(error => {
       setStatus("Error deleting task", true);
     });
+
 }
